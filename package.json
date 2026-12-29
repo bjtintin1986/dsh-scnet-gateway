@@ -1,6 +1,6 @@
 {
   "name": "dsh-scnet-gateway",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "DSH 独立插件：把「计算服务」(曙光智算平台) 直连模型接入 dsh。自持密钥与模型清单，不依赖 OFM / ai-router 网关 / 计算服务客户端。",
   "license": "MIT",
   "type": "module",
