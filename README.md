@@ -1,6 +1,6 @@
 # 曙光超算 · dsh-scnet-gateway
 
-[![Release](https://img.shields.io/badge/release-v1.5.0-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.1-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1.svg)](https://github.com/deepseek-ai)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.0-339933.svg)](package.json)
@@ -13,7 +13,7 @@
 ```
 [SCNet]  https://api.scnet.cn/api/llm/v1
 [DSH]    provider: scnet  ·  displayName: 曙光超算  ·  api: openai-completions
-[Plugin] dsh-scnet-gateway 1.5.0
+[Plugin] dsh-scnet-gateway 1.5.1
 ```
 
 ---
@@ -40,22 +40,22 @@
 
 ## 一、直接下载
 
-**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.0>
+**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.1>
 
 | 文件 | 说明 |
 |---|---|
-| `dsh-scnet-gateway-1.5.0.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
+| `dsh-scnet-gateway-1.5.1.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
 
 **一键安装（GitHub 直链）**：
 
 ```bash
-dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.0.tgz
+dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.1.tgz
 ```
 
 **本地安装包安装**：
 
 ```bash
-dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.0.tgz
+dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.1.tgz
 ```
 
 > 修改浏览器端（`client.js`）或 `package.json` 后需要重启 DeepSeek Harness 才会加载新版面板。
@@ -202,16 +202,16 @@ flowchart LR
 DeepSeek Harness →「插件」→「添加插件」，填入：
 
 ```text
-https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.0.tgz
+https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.1.tgz
 ```
 
-或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.0.tgz`。
+或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.1.tgz`。
 
 ### 方式二：命令行安装
 
 ```bash
 # headless / web profile
-dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.0.tgz
+dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.1.tgz
 
 # desktop profile 由 Electron 独占，可在 profile 目录安装
 cd ~/.dsh/profiles/desktop && pnpm add file:/绝对路径/dsh-scnet-gateway
@@ -383,12 +383,18 @@ dsh-scnet-gateway/
 ```bash
 node --check lib/index.js
 node --check client.js
-npm pack          # 生成 dsh-scnet-gateway-1.5.0.tgz
+npm pack          # 生成 dsh-scnet-gateway-1.5.1.tgz
 ```
 
 ---
 
 ## 十三、更新日志
+
+### v1.5.1
+
+- 发布完整项目主页 README 与 MIT LICENSE；
+- 打包并同步 1.5.1 安装包；
+- 文档补充：多 Key、免费额度、自动续期、每日福利、HTTP API 与常见问题。
 
 ### v1.5.0
 
