@@ -131,7 +131,6 @@ window.__ModuleLoader__.load({
       updateDone: '已更新到 v{version}，正在热加载…',
       updateHint: '直接从 GitHub 拉取最新安装包并覆盖当前插件，更新完成后会自动尝试热加载。',
       updateError: '更新失败：{msg}',
-      proxyHint: '本机 OpenAI 兼容代理：http://127.0.0.1:18920/v1（其它智能体直接填这个 Base URL）',
     }
 
     const EN = {
@@ -243,7 +242,6 @@ window.__ModuleLoader__.load({
       updateDone: 'Updated to v{version}, hot-reloading…',
       updateHint: 'Fetches the latest package from GitHub, replaces the plugin files, and tries to hot-reload automatically.',
       updateError: 'Update failed: {msg}',
-      proxyHint: 'Local OpenAI-compatible proxy: http://127.0.0.1:18920/v1 (use this as the base URL in other agents)',
     }
 
     const DICT = { zh: ZH, en: EN, ja: EN, es: EN, fr: EN, de: EN, ru: EN, pt: EN }
@@ -715,7 +713,6 @@ window.__ModuleLoader__.load({
             `${t('updateCurrent')}: v${(state && state.version) || '?'}${updateInfo && updateInfo.latest ? ` · ${t('updateLatest')}: v${updateInfo.latest}` : ''}`,
           ),
           h('p', { className: 'scn_hint', style: { margin: 0 } }, t('updateHint')),
-          h('p', { className: 'scn_hint', style: { margin: 0 } }, t('proxyHint')),
         ),
 
         // 账号
