@@ -1,19 +1,19 @@
 # 曙光超算 · dsh-scnet-gateway
 
-[![Release](https://img.shields.io/badge/release-v1.5.2-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.3-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1.svg)](https://github.com/deepseek-ai)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.0-339933.svg)](package.json)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#)
 
 > DeepSeek Harness 的独立插件：把曙光智算「计算服务」（SCNet）的直连模型接入 dsh。
-> 支持**多 API Key 池轮换**、**免费额度查询**、**预留余量**、**平台会话自动续期**与**每日福利自动领取**。
+> 支持**多 API Key 池轮换**、**免费额度查询**、**预留余量**、**平台会话自动续期**、**每日福利自动领取**与**GitHub 热更新**。
 > 自持密钥与模型清单，不依赖 OFM / ai-router 网关 / 计算服务客户端进程。
 
 ```
 [SCNet]  https://api.scnet.cn/api/llm/v1
 [DSH]    provider: scnet  ·  displayName: 曙光超算  ·  api: openai-completions
-[Plugin] dsh-scnet-gateway 1.5.2
+[Plugin] dsh-scnet-gateway 1.5.3
 ```
 
 ---
@@ -40,22 +40,22 @@
 
 ## 一、直接下载
 
-**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.2>
+**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.3>
 
 | 文件 | 说明 |
 |---|---|
-| `dsh-scnet-gateway-1.5.2.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
+| `dsh-scnet-gateway-1.5.3.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
 
 **一键安装（GitHub 直链）**：
 
 ```bash
-dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.2.tgz
+dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
 ```
 
 **本地安装包安装**：
 
 ```bash
-dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.2.tgz
+dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz
 ```
 
 > 修改浏览器端（`client.js`）或 `package.json` 后需要重启 DeepSeek Harness 才会加载新版面板。
@@ -202,16 +202,16 @@ flowchart LR
 DeepSeek Harness →「插件」→「添加插件」，填入：
 
 ```text
-https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.2.tgz
+https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
 ```
 
-或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.2.tgz`。
+或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz`。
 
 ### 方式二：命令行安装
 
 ```bash
 # headless / web profile
-dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.2.tgz
+dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.3.tgz
 
 # desktop profile 由 Electron 独占，可在 profile 目录安装
 cd ~/.dsh/profiles/desktop && pnpm add file:/绝对路径/dsh-scnet-gateway
@@ -383,12 +383,19 @@ dsh-scnet-gateway/
 ```bash
 node --check lib/index.js
 node --check client.js
-npm pack          # 生成 dsh-scnet-gateway-1.5.2.tgz
+npm pack          # 生成 dsh-scnet-gateway-1.5.3.tgz
 ```
 
 ---
 
 ## 十三、更新日志
+
+### v1.5.3
+
+- 新增：设置页「插件更新」卡片，直接从 GitHub 检查并安装最新版本；
+- 修复：旧会话或长上下文切换模型时，压缩请求使用 `GLM-5.3-Flash` 会超过 200k 上下文的问题；现在会保守裁剪压缩输入；
+- 修复：scnet 压缩请求统一走 `GLM-5.3-Flash`，避免沿用额度耗尽的旧模型触发 434；
+- 同步源码与 desktop / headless / web 三个 profile 安装副本。
 
 ### v1.5.2
 
