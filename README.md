@@ -1,6 +1,6 @@
 # 曙光超算 · dsh-scnet-gateway
 
-[![Release](https://img.shields.io/badge/release-v1.5.3-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.4-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1.svg)](https://github.com/deepseek-ai)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.0-339933.svg)](package.json)
@@ -13,7 +13,7 @@
 ```
 [SCNet]  https://api.scnet.cn/api/llm/v1
 [DSH]    provider: scnet  ·  displayName: 曙光超算  ·  api: openai-completions
-[Plugin] dsh-scnet-gateway 1.5.3
+[Plugin] dsh-scnet-gateway 1.5.4
 ```
 
 ---
@@ -40,22 +40,22 @@
 
 ## 一、直接下载
 
-**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.3>
+**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.4>
 
 | 文件 | 说明 |
 |---|---|
-| `dsh-scnet-gateway-1.5.3.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
+| `dsh-scnet-gateway-1.5.4.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
 
 **一键安装（GitHub 直链）**：
 
 ```bash
-dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.4.tgz
 ```
 
 **本地安装包安装**：
 
 ```bash
-dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.4.tgz
 ```
 
 > 修改浏览器端（`client.js`）或 `package.json` 后需要重启 DeepSeek Harness 才会加载新版面板。
@@ -202,16 +202,16 @@ flowchart LR
 DeepSeek Harness →「插件」→「添加插件」，填入：
 
 ```text
-https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
+https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.4.tgz
 ```
 
-或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz`。
+或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.4.tgz`。
 
 ### 方式二：命令行安装
 
 ```bash
 # headless / web profile
-dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.4.tgz
 
 # desktop profile 由 Electron 独占，可在 profile 目录安装
 cd ~/.dsh/profiles/desktop && pnpm add file:/绝对路径/dsh-scnet-gateway
@@ -332,6 +332,20 @@ dsh plugin --profile headless add file:/绝对路径/dsh-scnet-gateway
 
 所有 POST 请求体上限 64 KB；非 JSON 返回 400；未知路径返回 404。
 
+### 本机 OpenAI 兼容代理
+
+插件默认在 `127.0.0.1:18920` 启动一个 OpenAI 兼容代理，供其它智能体复用插件管理的 Key 池：
+
+- Base URL：`http://127.0.0.1:18920/v1`
+- `GET /v1/models`
+- `POST /v1/chat/completions`（支持 `stream: true` / `false`）
+
+```bash
+curl http://127.0.0.1:18920/v1/chat/completions   -H "content-type: application/json"   -d '{"model":"GLM-5.3-Flash","messages":[{"role":"user","content":"hi"}]}'
+```
+
+端口可通过环境变量 `DSH_SCNET_PROXY_PORT` 修改；代理只监听本机回环地址。
+
 ---
 
 ## 十、自动续期与每日福利
@@ -383,12 +397,17 @@ dsh-scnet-gateway/
 ```bash
 node --check lib/index.js
 node --check client.js
-npm pack          # 生成 dsh-scnet-gateway-1.5.3.tgz
+npm pack          # 生成 dsh-scnet-gateway-1.5.4.tgz
 ```
 
 ---
 
 ## 十三、更新日志
+
+### v1.5.4
+
+- 新增：本机 OpenAI 兼容代理 `http://127.0.0.1:18920/v1`，支持 `/v1/models` 和 `/v1/chat/completions`，其它智能体可复用 Key 池；
+- 代理支持流式输出与失败 Key 自动切换。
 
 ### v1.5.3
 
