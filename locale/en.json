@@ -1,0 +1,4 @@
+{
+  "title": "Scnet Gateway (Sugon Computing)",
+  "description": "Connect DeepSeek Harness directly to the Sugon Smart Computing (SCNet) model platform — auto-discovers models, supports choosing which models are visible, and ships its own credential store."
+}
