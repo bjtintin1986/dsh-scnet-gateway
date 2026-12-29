@@ -119,6 +119,18 @@ window.__ModuleLoader__.load({
       keySessionHint: '查询免费额度需要平台会话（Cookie）。本机计算服务客户端已登录且 Key 属于同一账号时会自动识别，无需绑定。',
       creditsUnit: 'Credits',
       yuanUnit: '¥',
+      updateTitle: '插件更新',
+      updateCurrent: '当前版本',
+      updateLatest: '最新版本',
+      updateCheck: '检查更新',
+      updateChecking: '检查中…',
+      updateNow: '立即更新',
+      updateUpdating: '更新中…',
+      updateNone: '已是最新版本',
+      updateAvailable: '发现新版本 v{version}',
+      updateDone: '已更新到 v{version}，正在热加载…',
+      updateHint: '直接从 GitHub 拉取最新安装包并覆盖当前插件，更新完成后会自动尝试热加载。',
+      updateError: '更新失败：{msg}',
     }
 
     const EN = {
@@ -218,6 +230,18 @@ window.__ModuleLoader__.load({
       keySessionHint: 'Free-quota lookup needs a platform session (Cookie). It is auto-detected when the local SCNet client is signed in and the key belongs to that account.',
       creditsUnit: 'Credits',
       yuanUnit: '¥',
+      updateTitle: 'Plugin update',
+      updateCurrent: 'Current version',
+      updateLatest: 'Latest version',
+      updateCheck: 'Check for updates',
+      updateChecking: 'Checking…',
+      updateNow: 'Update now',
+      updateUpdating: 'Updating…',
+      updateNone: 'Already up to date',
+      updateAvailable: 'New version v{version} available',
+      updateDone: 'Updated to v{version}, hot-reloading…',
+      updateHint: 'Fetches the latest package from GitHub, replaces the plugin files, and tries to hot-reload automatically.',
+      updateError: 'Update failed: {msg}',
     }
 
     const DICT = { zh: ZH, en: EN, ja: EN, es: EN, fr: EN, de: EN, ru: EN, pt: EN }
@@ -353,6 +377,8 @@ window.__ModuleLoader__.load({
       const [addName, setAddName] = useState('')
       const [addKey, setAddKey] = useState('')
       const [addCookie, setAddCookie] = useState('')
+      const [updateInfo, setUpdateInfo] = useState(null)
+      const [updateBusy, setUpdateBusy] = useState('')
       const alive = useRef(true)
 
       const load = useCallback(async () => {
@@ -454,6 +480,38 @@ window.__ModuleLoader__.load({
 
       const onCheckin = () =>
         run('checkin', async () => await api('/checkin', { method: 'POST', body: '{}' }))
+
+      const onCheckUpdate = async () => {
+        setUpdateBusy('check')
+        setError('')
+        setNotice('')
+        try {
+          const res = await api('/update')
+          if (!alive.current) return
+          setUpdateInfo(res)
+          setNotice(res.updateAvailable ? fill(t('updateAvailable'), { version: res.latest }) : t('updateNone'))
+        } catch (e) {
+          if (alive.current) setError(fill(t('updateError'), { msg: String((e && e.message) || e) }))
+        } finally {
+          if (alive.current) setUpdateBusy('')
+        }
+      }
+
+      const onUpdatePlugin = async () => {
+        setUpdateBusy('update')
+        setError('')
+        setNotice('')
+        try {
+          const res = await api('/update', { method: 'POST', body: JSON.stringify({ force: true }) })
+          if (!alive.current) return
+          setUpdateInfo(res)
+          setNotice(fill(t('updateDone'), { version: res.current || res.latest || '' }))
+        } catch (e) {
+          if (alive.current) setError(fill(t('updateError'), { msg: String((e && e.message) || e) }))
+        } finally {
+          if (alive.current) setUpdateBusy('')
+        }
+      }
 
       const onToggleAutoCheckin = (checked) =>
         run('settings', async () =>
@@ -622,6 +680,39 @@ window.__ModuleLoader__.load({
           { className: 'scn_head' },
           h('h3', { className: 'scn_title' }, t('title')),
           h('p', { className: 'scn_desc' }, t('desc')),
+        ),
+
+        // 插件更新
+        h(
+          'div',
+          { className: 'scn_card' },
+          h(
+            'div',
+            { className: 'scn_cardHead' },
+            h('h4', { className: 'scn_cardTitle' }, t('updateTitle')),
+            h(
+              'div',
+              { className: 'scn_toolbar' },
+              h(
+                'button',
+                { type: 'button', className: 'scn_btn', disabled: updateBusy !== '', onClick: onCheckUpdate },
+                updateBusy === 'check' ? t('updateChecking') : t('updateCheck'),
+              ),
+              updateInfo && updateInfo.updateAvailable
+                ? h(
+                    'button',
+                    { type: 'button', className: 'scn_btn scn_primary', disabled: updateBusy !== '', onClick: onUpdatePlugin },
+                    updateBusy === 'update' ? t('updateUpdating') : t('updateNow'),
+                  )
+                : null,
+            ),
+          ),
+          h(
+            'p',
+            { className: 'scn_hint', style: { margin: 0 } },
+            `${t('updateCurrent')}: v${(state && state.version) || '?'}${updateInfo && updateInfo.latest ? ` · ${t('updateLatest')}: v${updateInfo.latest}` : ''}`,
+          ),
+          h('p', { className: 'scn_hint', style: { margin: 0 } }, t('updateHint')),
         ),
 
         // 账号
