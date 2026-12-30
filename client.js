@@ -101,6 +101,9 @@ window.__ModuleLoader__.load({
       accountNamePlaceholder: '例如：主账号',
       accountKey: 'API Key',
       accountCookie: '平台会话 Cookie（可选，用于查询免费额度）',
+      accountLoginWaiting: '请在打开的 SCNet 登录窗口中完成登录，成功后会自动添加账号…',
+      accountLoginDone: '登录成功，账号已添加',
+      accountLoginFailed: '登录失败：{msg}',
       sessionBoundTag: '已绑定会话',
       sessionAutoTag: '自动识别会话',
       freeQuotaTotal: '免费额度合计',
@@ -212,6 +215,9 @@ window.__ModuleLoader__.load({
       accountNamePlaceholder: 'e.g. Main account',
       accountKey: 'API Key',
       accountCookie: 'Platform Cookie (optional, for free quota)',
+      accountLoginWaiting: 'Complete the sign-in in the SCNet login window; the account will be added automatically…',
+      accountLoginDone: 'Signed in and account added',
+      accountLoginFailed: 'Sign-in failed: {msg}',
       sessionBoundTag: 'Session bound',
       sessionAutoTag: 'Session auto-detected',
       freeQuotaTotal: 'Total free quota',
@@ -374,12 +380,14 @@ window.__ModuleLoader__.load({
       const [sessionDraft, setSessionDraft] = useState('')
       const [tokenDraft, setTokenDraft] = useState('')
       const [showAdd, setShowAdd] = useState(false)
+      const [loginWaiting, setLoginWaiting] = useState(false)
       const [addName, setAddName] = useState('')
       const [addKey, setAddKey] = useState('')
       const [addCookie, setAddCookie] = useState('')
       const [updateInfo, setUpdateInfo] = useState(null)
       const [updateBusy, setUpdateBusy] = useState('')
       const alive = useRef(true)
+      const loginTimer = useRef(null)
 
       const load = useCallback(async () => {
         setLoading(true)
@@ -399,6 +407,10 @@ window.__ModuleLoader__.load({
         load()
         return () => {
           alive.current = false
+          if (loginTimer.current) {
+            clearInterval(loginTimer.current)
+            loginTimer.current = null
+          }
         }
       }, [load])
 
@@ -448,6 +460,54 @@ window.__ModuleLoader__.load({
           setNotice(s.warning ? `${t('accountAdded')}（${s.warning}）` : t('accountAdded'))
           return s
         })
+
+      const onStartLogin = () => {
+        setError('')
+        setNotice(t('accountLoginWaiting'))
+        setBusy('login')
+        api('/login/start', { method: 'POST', body: '{}' })
+          .then(() => {
+            if (alive.current) setLoginWaiting(true)
+            if (loginTimer.current) clearInterval(loginTimer.current)
+            loginTimer.current = setInterval(async () => {
+              try {
+                const r = await api('/login/status')
+                if (r.status === 'waiting') return
+                if (loginTimer.current) {
+                  clearInterval(loginTimer.current)
+                  loginTimer.current = null
+                }
+                if (!alive.current) return
+                setLoginWaiting(false)
+                setBusy('')
+                if (r.ok) {
+                  if (r.state) setState(r.state)
+                  setNotice(t('accountLoginDone'))
+                } else {
+                  setNotice('')
+                  setError(fill(t('accountLoginFailed'), { msg: r.error || '' }))
+                }
+              } catch (e) {
+                if (loginTimer.current) {
+                  clearInterval(loginTimer.current)
+                  loginTimer.current = null
+                }
+                if (alive.current) {
+                  setLoginWaiting(false)
+                  setBusy('')
+                  setNotice('')
+                  setError(String((e && e.message) || e))
+                }
+              }
+            }, 1000)
+          })
+          .catch((e) => {
+            if (!alive.current) return
+            setBusy('')
+            setNotice('')
+            setError(String((e && e.message) || e))
+          })
+      }
 
       const onToggleKey = (k) =>
         run('keys', async () => await postKeys({ action: 'toggle', id: k.id, enabled: !k.enabled }))
@@ -732,7 +792,7 @@ window.__ModuleLoader__.load({
                   type: 'button',
                   className: 'scn_btn scn_primary',
                   disabled: busy !== '',
-                  onClick: () => setShowAdd(v => !v),
+                  onClick: onStartLogin,
                 },
                 `+ ${t('accountAdd')}`,
               ),
