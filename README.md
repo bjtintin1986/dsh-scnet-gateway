@@ -1,7 +1,7 @@
 # 曙光超算 · dsh-scnet-gateway
 
 [![Release](https://img.shields.io/badge/release-v1.6.0-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0--or--later%20%7C%20Apache--2.0%20%7C%20MIT-blue.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1.svg)](https://github.com/deepseek-ai)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.0-339933.svg)](package.json)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#)
@@ -415,7 +415,7 @@ npm pack          # 生成 dsh-scnet-gateway-1.6.0.tgz
 
 ### v1.5.1
 
-- 发布完整项目主页 README 与 MIT LICENSE；
+- 发布完整项目主页 README 与三重许可 LICENSE（GPL-3.0-or-later / Apache-2.0 / MIT）；
 - 打包并同步 1.5.1 安装包；
 - 文档补充：多 Key、免费额度、自动续期、每日福利、HTTP API 与常见问题。
 
@@ -438,7 +438,15 @@ npm pack          # 生成 dsh-scnet-gateway-1.6.0.tgz
 
 ## 十四、许可
 
-本项目采用 **MIT License**，详见 [LICENSE](LICENSE)。
+本项目采用三重许可，你可以任选以下之一使用、修改和分发：
+
+- GNU General Public License v3.0 or later（`GPL-3.0-or-later`）
+- Apache License 2.0
+- MIT License
+
+完整许可见 [LICENSE](LICENSE)、[LICENSE-GPL-3.0](LICENSE-GPL-3.0)、[LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)、[LICENSE-MIT](LICENSE-MIT)。
+
+SPDX-License-Identifier: `GPL-3.0-or-later OR Apache-2.0 OR MIT`
 
 ---
 

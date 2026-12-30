@@ -2,7 +2,7 @@
   "name": "dsh-scnet-gateway",
   "version": "1.6.0",
   "description": "DSH 独立插件：把「计算服务」(曙光智算平台) 直连模型接入 dsh。自持密钥与模型清单，不依赖 OFM / ai-router 网关 / 计算服务客户端。",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later OR Apache-2.0 OR MIT",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -18,6 +18,10 @@
     "client.js",
     "cordis.patch.yml",
     "README.md",
+    "LICENSE",
+    "LICENSE-GPL-3.0",
+    "LICENSE-APACHE-2.0",
+    "LICENSE-MIT",
     "locale/",
     "package.json"
   ],
