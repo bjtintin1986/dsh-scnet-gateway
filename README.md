@@ -42,6 +42,8 @@
 
 **发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.6.0>
 
+**国内更新线路（优先）**：<https://muxone.hubgeek.top/dsh-latest.json>
+
 | 文件 | 说明 |
 |---|---|
 | `dsh-scnet-gateway-1.6.0.tgz` | 插件安装包（约 18 MB，内含 Windows 登录助手），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
