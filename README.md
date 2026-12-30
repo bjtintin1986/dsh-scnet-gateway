@@ -1,6 +1,6 @@
 # 曙光超算 · dsh-scnet-gateway
 
-[![Release](https://img.shields.io/badge/release-v1.5.3-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
+[![Release](https://img.shields.io/badge/release-v1.6.0-blue.svg)](https://github.com/bjtintin1986/dsh-scnet-gateway/releases)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DeepSeek%20Harness-plugin-6f42c1.svg)](https://github.com/deepseek-ai)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.0-339933.svg)](package.json)
@@ -13,7 +13,7 @@
 ```
 [SCNet]  https://api.scnet.cn/api/llm/v1
 [DSH]    provider: scnet  ·  displayName: 曙光超算  ·  api: openai-completions
-[Plugin] dsh-scnet-gateway 1.5.3
+[Plugin] dsh-scnet-gateway 1.6.0
 ```
 
 ---
@@ -40,22 +40,22 @@
 
 ## 一、直接下载
 
-**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.5.3>
+**发布页**：<https://github.com/bjtintin1986/dsh-scnet-gateway/releases/tag/v1.6.0>
 
 | 文件 | 说明 |
 |---|---|
-| `dsh-scnet-gateway-1.5.3.tgz` | 插件安装包（约 32 KB），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
+| `dsh-scnet-gateway-1.6.0.tgz` | 插件安装包（约 18 MB，内含 Windows 登录助手），包含 `lib/`、`client.js`、`cordis.patch.yml`、`locale/`、`README.md`、`package.json` |
 
 **一键安装（GitHub 直链）**：
 
 ```bash
-dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile desktop add https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.6.0.tgz
 ```
 
 **本地安装包安装**：
 
 ```bash
-dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile headless add ./dsh-scnet-gateway-1.6.0.tgz
 ```
 
 > 修改浏览器端（`client.js`）或 `package.json` 后需要重启 DeepSeek Harness 才会加载新版面板。
@@ -68,6 +68,7 @@ dsh plugin --profile headless add D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.
 
 - **模型来源**：启动时请求 `GET https://api.scnet.cn/api/llm/v1/models`，自动发现账号可用的模型；
 - **模型筛选**：支持白名单 / 黑名单 / 手动添加 / 手动移除，写到 `~/.dsh/scnet-models.json`；
+- **登录添加账号**：设置页点「添加账号」会打开 SCNet 登录窗口，登录成功后自动创建 API Key 并绑定控制台会话；
 - **多账号（多 Key）**：在设置页面板里添加多个 API Key，逐请求轮换，失败自动切换；
 - **免费额度**：读取控制台 `#/llm/free-credit` 的数据，按模型展示剩余 / 总量 / 到期时间；
 - **每日福利**：自动领取「每日免费领 3000 万 Tokens」（SCNet-Max，7 天内有效）；
@@ -202,16 +203,16 @@ flowchart LR
 DeepSeek Harness →「插件」→「添加插件」，填入：
 
 ```text
-https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.5.3.tgz
+https://github.com/bjtintin1986/dsh-scnet-gateway/raw/main/dsh-scnet-gateway-1.6.0.tgz
 ```
 
-或本地路径：`D:\WorkBuddy\scnet-work\dsh-scnet-gateway-1.5.3.tgz`。
+或本地路径：`./dsh-scnet-gateway-1.6.0.tgz`。
 
 ### 方式二：命令行安装
 
 ```bash
 # headless / web profile
-dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.5.3.tgz
+dsh plugin --profile headless add /绝对路径/dsh-scnet-gateway-1.6.0.tgz
 
 # desktop profile 由 Electron 独占，可在 profile 目录安装
 cd ~/.dsh/profiles/desktop && pnpm add file:/绝对路径/dsh-scnet-gateway
@@ -383,12 +384,19 @@ dsh-scnet-gateway/
 ```bash
 node --check lib/index.js
 node --check client.js
-npm pack          # 生成 dsh-scnet-gateway-1.5.3.tgz
+npm pack          # 生成 dsh-scnet-gateway-1.6.0.tgz
 ```
 
 ---
 
 ## 十三、更新日志
+
+### v1.6.0
+
+- 新增：设置页点「添加账号」弹出 SCNet 登录窗口，登录后自动创建 API Key 并绑定平台会话，不再需要手动粘贴 Key / Cookie；
+- 新增：Windows 登录助手 `lib/scnet-login-helper.exe`，非 Windows 环境回退到 Python + pywebview；
+- 优化：登录窗口显式置顶显示，避免子进程窗口被系统隐藏；
+- 优化：分发包去掉个人路径和手动 Key 依赖，其他用户登录自己的 SCNet 账号即可使用。
 
 ### v1.5.3
 
